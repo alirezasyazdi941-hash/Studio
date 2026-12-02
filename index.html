@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>Pocket Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{height:100dvh;display:flex;flex-direction:column;background:#0d1117;color:#e6edf3;font:15px system-ui;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,.bar,nav{display:flex;gap:8px;padding:8px 10px;align-items:center;flex-wrap:wrap}header h1{font-size:17px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+button,.btn{background:#21262d;color:inherit;border:1px solid #30363d;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.primary{background:#1f6feb}.danger{color:#ff7b72}
+main{flex:1;min-height:0}.view{height:100%;display:flex;flex-direction:column}
+ul{list-style:none;padding:0 10px;overflow:auto;flex:1}li{display:flex;gap:6px;margin-bottom:6px}.grow{flex:1;text-align:start;min-width:0;overflow-wrap:anywhere}
+.path{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:13px}.empty{color:#8b949e;padding:30px 8px}
+.ed{flex:1;display:flex;direction:ltr;min-height:0}
+#gutter,#code{font:16px/22px ui-monospace,Menlo,monospace;padding:8px;background:#010409;color:#e6edf3;border:0;white-space:pre}
+#gutter{color:#6e7681;text-align:right;overflow:hidden;min-width:44px;user-select:none;padding-bottom:40px}#code{flex:1;resize:none;outline:0;overflow:auto;tab-size:2;min-width:0}
+#keys{display:flex;gap:5px;overflow-x:auto;padding:6px;direction:ltr;flex-shrink:0}#keys button{min-width:40px;font-family:ui-monospace,Menlo,monospace}
+#fname,#kind{flex:1;min-width:0;direction:ltr;font-size:12px;color:#8b949e;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+iframe{flex:1;border:0;background:#fff;width:100%}
+#logs{flex:1;overflow:auto;direction:ltr;font:12px/1.5 ui-monospace,Menlo,monospace}#logs div{padding:6px 10px;border-bottom:1px solid #21262d;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.error{color:#ff7b72}.warn{color:#e3b341}
+nav{justify-content:space-around;border-top:1px solid #30363d}nav button{flex:1}nav .on{background:#1f6feb}nav .err::after{content:' ●';color:#ff7b72}
+#toast{position:fixed;inset:auto 16px 90px;background:#30363d;padding:12px;border-radius:10px;z-index:9}
+dialog{margin:auto;width:92vw;background:#161b22;color:inherit;border:1px solid #30363d;border-radius:14px;padding:12px}dialog textarea{width:100%;height:45dvh;direction:ltr;background:#010409;color:inherit;font:16px ui-monospace,monospace;margin-bottom:8px}
+</style></head><body>
+<header><button id="back" hidden>→</button><h1 id="title">Pocket Studio</h1><label class="btn primary">ورود ZIP / فایل<input id="import" type="file" multiple hidden></label></header>
+<main>
+<section class="view" id="home"><div class="bar"><button data-tpl="html">+ HTML</button><button data-tpl="react">+ React</button><button id="paste">چسباندن کد</button></div><ul id="projects"></ul></section>
+<section class="view" id="files" hidden><div class="bar"><button id="newfile">+ فایل</button><button id="export">خروجی ZIP</button></div><ul id="tree"></ul></section>
+<section class="view" id="editor" hidden><div class="bar"><span id="fname"></span><button id="fmt" hidden>مرتب‌سازی JSON</button></div>
+<div class="ed"><pre id="gutter"></pre><textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div id="keys"></div></section>
+<section class="view" id="preview" hidden><div class="bar"><button id="rerun">↻ اجرا</button><span id="kind"></span></div><iframe id="frame" allow="clipboard-write; fullscreen"></iframe></section>
+<section class="view" id="console" hidden><div id="logs"></div></section>
+</main>
+<nav id="tabs" hidden><button data-v="files">فایل‌ها</button><button data-v="editor">ادیتور</button><button data-v="preview">▶ اجرا</button><button data-v="console">کنسول</button></nav>
+<dialog id="dlg"><form method="dialog"><textarea id="pasted" placeholder="HTML یا JSON"></textarea><button value="ok" class="primary">ساخت پروژه</button> <button value="no">انصراف</button></form></dialog>
+<div id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
